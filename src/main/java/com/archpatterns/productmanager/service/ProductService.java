@@ -140,4 +140,23 @@ public class ProductService {
             throw new UsernameNotFoundException("Usuario no encontrado");
         }
     }
+
+    private Product actualizarStock(Long id, Integer cant) {
+        isPresentId(id);
+        try {
+            var prod = productFindById(id);
+            prod.setStock(prod.getStock() + cant);
+            return productRepository.saveAndFlush(prod);
+        } catch (Exception ex) {
+            throw genericError(ex);
+        }
+    }
+
+    public Product sagaDevolucionProd(Integer cant, Long id) {
+        return actualizarStock(id, cant);
+    }
+
+    public Product comprarProd(Integer cant, Long id) {
+        return actualizarStock(id, -cant);
+    }
 }

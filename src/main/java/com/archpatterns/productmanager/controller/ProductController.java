@@ -78,7 +78,7 @@ public class ProductController {
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<Response<Product>> createProduct(@RequestBody(required = false) ProductRequest request,
                                                            @RequestHeader(HttpHeaders.AUTHORIZATION) String token) {
-        return ResponseEntity.ok(new Response<>("producto editado correctamente",
+        return ResponseEntity.ok(new Response<>("producto creado correctamente",
                 productService.createProduct(request,null, token)));
     }
 
@@ -93,7 +93,7 @@ public class ProductController {
     @PostMapping(path = "/{seller_id}/products", consumes = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<Response<Product>> createProductWithUser(@PathVariable(required = false, name = "seller_id") Long sellerId,
                                                                    @RequestBody(required = false) ProductRequest request) {
-        return ResponseEntity.ok(new Response<>("producto editado correctamente",
+        return ResponseEntity.ok(new Response<>("producto creado correctamente",
                 productService.createProduct(request,sellerId, null)));
     }
 
@@ -137,5 +137,35 @@ public class ProductController {
     public ResponseEntity<Response<String>> deleteProductWithSellerId(@PathVariable(required = false, name = "product_id") Long id,
                                                                       @PathVariable(required = false, name = "seller_id") Long sellerId) {
         return ResponseEntity.ok(new Response<>("producto eliminado", productService.deleteProduct(id, sellerId)));
+    }
+
+    @Operation(summary = "Servicio para la modificacion del stock de un producto compra")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", useReturnTypeSchema = true),
+            @ApiResponse(responseCode = "400", description = "Bad Request", content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(implementation = ErrorDto.class))),
+            @ApiResponse(responseCode = "500", description = "Internal Server Error", content = @Content(mediaType =
+                    MediaType.APPLICATION_JSON_VALUE, schema = @Schema(implementation = ErrorDto.class)))
+    })
+    @PutMapping(path = "/compra/{product_id}/{cant}")
+    public ResponseEntity<Response<Product>> comprarProd(@PathVariable(required = false, name = "product_id") Long id,
+                                                         @PathVariable(required = false, name = "cant") Integer cant) {
+        return ResponseEntity.ok(new Response<>("stock del producto modificado correctamente",
+                productService.comprarProd(cant,id)));
+    }
+
+    @Operation(summary = "Servicio para la modificacion del stock de un producto devolucion")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", useReturnTypeSchema = true),
+            @ApiResponse(responseCode = "400", description = "Bad Request", content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(implementation = ErrorDto.class))),
+            @ApiResponse(responseCode = "500", description = "Internal Server Error", content = @Content(mediaType =
+                    MediaType.APPLICATION_JSON_VALUE, schema = @Schema(implementation = ErrorDto.class)))
+    })
+    @PutMapping(path = "/saga/{product_id}/{cant}")
+    public ResponseEntity<Response<Product>> sagaDevolucionProd(@PathVariable(required = false, name = "product_id") Long id,
+                                                         @PathVariable(required = false, name = "cant") Integer cant) {
+        return ResponseEntity.ok(new Response<>("stock del producto modificado correctamente",
+                productService.sagaDevolucionProd(cant,id)));
     }
 }

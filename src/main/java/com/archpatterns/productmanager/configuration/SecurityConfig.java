@@ -35,6 +35,8 @@ public class SecurityConfig {
                         .requestMatchers(PUT,"/product-manager/api/products/{product_id}").hasAnyAuthority(ROLE_PREFIX + ADMIN.name())
                         .requestMatchers(DELETE,"/product-manager/api/products/{product_id}").hasAnyAuthority(ROLE_PREFIX + SELLER.name(),ROLE_PREFIX + ADMIN.name())
                         .requestMatchers(DELETE,"/product-manager/api/products/{seller_id}/products/{product_id}").hasAnyAuthority(ROLE_PREFIX + SELLER.name(),ROLE_PREFIX + ADMIN.name())
+                        .requestMatchers(PUT,"/product-manager/api/products/compra/{product_id}/{cant}").hasAnyAuthority(ROLE_PREFIX + BUYER.name(),ROLE_PREFIX + ADMIN.name())
+                        .requestMatchers(PUT,"/product-manager/api/products/saga/{product_id}/{cant}").hasAnyAuthority(ROLE_PREFIX + BUYER.name(),ROLE_PREFIX + ADMIN.name())
                         .anyRequest().authenticated()
                 )
                 .addFilterAfter(new JwtAuthorizationFilter(jwtService), UsernamePasswordAuthenticationFilter.class)
@@ -55,19 +57,7 @@ public class SecurityConfig {
     public AuthenticationManager authenticationManager(AuthenticationConfiguration config) throws Exception {
         return config.getAuthenticationManager();
     }
-/*
-    @Bean
-    public UserDetailsService userDetailsService(UserService userService) {
-        return email -> {
-            var userDB = userService.findUser(email);
-            return org.springframework.security.core.userdetails.User
-                    .withUsername(email)
-                    .password(userDB.getPassword())
-                    .roles(userDB.getRoles().stream().map(Role::getName).toList().toArray(new String[0]))
-                    .build();
-        };
-    }
-*/
+
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
