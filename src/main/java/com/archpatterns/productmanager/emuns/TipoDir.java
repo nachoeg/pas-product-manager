@@ -1,5 +1,5 @@
 package com.archpatterns.productmanager.emuns;
 
 public enum TipoDir {
-    FACTURACION,RESIDENCIAL,LABORAL,ENVIO
+    FACTURACION, RESIDENCIAL, LABORAL, ENVIO
 }

@@ -62,7 +62,7 @@ public class ProductController {
     })
     @GetMapping(path = "/findBy{property_id}", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<List<Product>> productSearch(@PathVariable(required = false, name = "property_id") String propId,
-                                                 @RequestParam(required = false, name = "prop_name") String propName)
+                                                       @RequestParam(required = false, name = "prop_name") String propName)
             throws ProductManagerException {
         return ResponseEntity.ok(productService.searchProduct(propId, propName));
     }
@@ -79,7 +79,7 @@ public class ProductController {
     public ResponseEntity<Response<Product>> createProduct(@RequestBody(required = false) ProductRequest request,
                                                            @RequestHeader(HttpHeaders.AUTHORIZATION) String token) {
         return ResponseEntity.ok(new Response<>("producto creado correctamente",
-                productService.createProduct(request,null, token)));
+                productService.createProduct(request, null, token)));
     }
 
     @Operation(summary = "Servicio para la gestion de alta de un producto")
@@ -94,7 +94,7 @@ public class ProductController {
     public ResponseEntity<Response<Product>> createProductWithUser(@PathVariable(required = false, name = "seller_id") Long sellerId,
                                                                    @RequestBody(required = false) ProductRequest request) {
         return ResponseEntity.ok(new Response<>("producto creado correctamente",
-                productService.createProduct(request,sellerId, null)));
+                productService.createProduct(request, sellerId, null)));
     }
 
     @Operation(summary = "Servicio para la modificacion de un producto")
@@ -107,7 +107,7 @@ public class ProductController {
     })
     @PutMapping(path = "/{product_id}", consumes = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<Response<Product>> modifyProduct(@PathVariable(required = false, name = "product_id") Long id,
-                                                          @RequestBody(required = false) ProductRequest request) {
+                                                           @RequestBody(required = false) ProductRequest request) {
         return ResponseEntity.ok(new Response<>("producto editado correctamente",
                 productService.modifyProduct(id, request)));
     }
@@ -151,7 +151,7 @@ public class ProductController {
     public ResponseEntity<Response<Product>> comprarProd(@PathVariable(required = false, name = "product_id") Long id,
                                                          @PathVariable(required = false, name = "cant") Integer cant) {
         return ResponseEntity.ok(new Response<>("stock del producto modificado correctamente",
-                productService.comprarProd(cant,id)));
+                productService.comprarProd(cant, id)));
     }
 
     @Operation(summary = "Servicio para la modificacion del stock de un producto devolucion")
@@ -164,8 +164,8 @@ public class ProductController {
     })
     @PutMapping(path = "/saga/{product_id}/{cant}")
     public ResponseEntity<Response<Product>> sagaDevolucionProd(@PathVariable(required = false, name = "product_id") Long id,
-                                                         @PathVariable(required = false, name = "cant") Integer cant) {
+                                                                @PathVariable(required = false, name = "cant") Integer cant) {
         return ResponseEntity.ok(new Response<>("stock del producto modificado correctamente",
-                productService.sagaDevolucionProd(cant,id)));
+                productService.sagaDevolucionProd(cant, id)));
     }
 }

@@ -6,7 +6,7 @@ import org.springframework.boot.web.servlet.support.SpringBootServletInitializer
 import org.springframework.context.annotation.ComponentScan;
 
 @SpringBootApplication
-@ComponentScan(basePackages = { "com.archpatterns.productmanager" })
+@ComponentScan(basePackages = {"com.archpatterns.productmanager"})
 public class ProductManagerApp extends SpringBootServletInitializer {
     public static void main(String[] args) {
         SpringApplication.run(ProductManagerApp.class, args);

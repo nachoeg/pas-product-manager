@@ -11,6 +11,7 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+
 import static com.archpatterns.productmanager.emuns.TipoRole.*;
 import static org.springframework.http.HttpMethod.*;
 import static org.springframework.security.config.http.SessionCreationPolicy.STATELESS;
@@ -20,8 +21,8 @@ public class SecurityConfig {
     private static final String ROLE_PREFIX = "ROLE_";
 
     private static final String[] WHITELIST = new String[]{"/product-manager/api/products",
-            "/product-manager/api/products/{product_id}","/product-manager/api/products/findBy{property_id}",
-            "/manage/health","/swagger-ui/**","/v3/api-docs/**","/swagger-resources/**","/webjars/**"};
+            "/product-manager/api/products/{product_id}", "/product-manager/api/products/findBy{property_id}",
+            "/manage/health", "/swagger-ui/**", "/v3/api-docs/**", "/swagger-resources/**", "/webjars/**"};
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http, JwtService jwtService,
@@ -30,13 +31,13 @@ public class SecurityConfig {
         http.csrf().disable()
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(GET, WHITELIST).permitAll()
-                        .requestMatchers(POST,"/product-manager/api/products").hasAnyAuthority(ROLE_PREFIX + SELLER.name(),ROLE_PREFIX + ADMIN.name())
-                        .requestMatchers(POST,"/product-manager/api/products/{seller_id}/products").hasAnyAuthority(ROLE_PREFIX + SELLER.name(),ROLE_PREFIX + ADMIN.name())
-                        .requestMatchers(PUT,"/product-manager/api/products/{product_id}").hasAnyAuthority(ROLE_PREFIX + ADMIN.name())
-                        .requestMatchers(DELETE,"/product-manager/api/products/{product_id}").hasAnyAuthority(ROLE_PREFIX + SELLER.name(),ROLE_PREFIX + ADMIN.name())
-                        .requestMatchers(DELETE,"/product-manager/api/products/{seller_id}/products/{product_id}").hasAnyAuthority(ROLE_PREFIX + SELLER.name(),ROLE_PREFIX + ADMIN.name())
-                        .requestMatchers(PUT,"/product-manager/api/products/compra/{product_id}/{cant}").hasAnyAuthority(ROLE_PREFIX + BUYER.name(),ROLE_PREFIX + ADMIN.name())
-                        .requestMatchers(PUT,"/product-manager/api/products/saga/{product_id}/{cant}").hasAnyAuthority(ROLE_PREFIX + BUYER.name(),ROLE_PREFIX + ADMIN.name())
+                        .requestMatchers(POST, "/product-manager/api/products").hasAnyAuthority(ROLE_PREFIX + SELLER.name(), ROLE_PREFIX + ADMIN.name())
+                        .requestMatchers(POST, "/product-manager/api/products/{seller_id}/products").hasAnyAuthority(ROLE_PREFIX + SELLER.name(), ROLE_PREFIX + ADMIN.name())
+                        .requestMatchers(PUT, "/product-manager/api/products/{product_id}").hasAnyAuthority(ROLE_PREFIX + ADMIN.name())
+                        .requestMatchers(DELETE, "/product-manager/api/products/{product_id}").hasAnyAuthority(ROLE_PREFIX + SELLER.name(), ROLE_PREFIX + ADMIN.name())
+                        .requestMatchers(DELETE, "/product-manager/api/products/{seller_id}/products/{product_id}").hasAnyAuthority(ROLE_PREFIX + SELLER.name(), ROLE_PREFIX + ADMIN.name())
+                        .requestMatchers(PUT, "/product-manager/api/products/compra/{product_id}/{cant}").hasAnyAuthority(ROLE_PREFIX + BUYER.name(), ROLE_PREFIX + ADMIN.name())
+                        .requestMatchers(PUT, "/product-manager/api/products/saga/{product_id}/{cant}").hasAnyAuthority(ROLE_PREFIX + BUYER.name(), ROLE_PREFIX + ADMIN.name())
                         .anyRequest().authenticated()
                 )
                 .addFilterAfter(new JwtAuthorizationFilter(jwtService), UsernamePasswordAuthenticationFilter.class)

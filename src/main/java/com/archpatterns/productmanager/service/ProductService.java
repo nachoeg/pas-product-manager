@@ -13,8 +13,10 @@ import org.springframework.http.HttpStatus;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
 import java.util.List;
 import java.util.Optional;
+
 import static com.archpatterns.productmanager.utils.Util.*;
 import static java.util.Objects.nonNull;
 
@@ -47,7 +49,7 @@ public class ProductService {
     }
 
     public List<Product> searchProduct(String propId, String propName) {
-        validFieldProduct(propId,propName);
+        validFieldProduct(propId, propName);
         List<Product> listProd = switch (propId) {
             case "1" -> productRepository.findAllByNameContainingIgnoreCase(propName);
             case "2" -> productRepository.findAllByDescriptionContainingIgnoreCase(propName);
@@ -89,7 +91,7 @@ public class ProductService {
     public Product modifyProduct(Long id, ProductRequest request) {
         isPresentId(id);
         var prod = productFindById(id);
-        modifyProduct(prod,request);
+        modifyProduct(prod, request);
         return productRepository.saveAndFlush(prod);
     }
 
@@ -115,7 +117,7 @@ public class ProductService {
             }
             productRepository.delete(prod);
             productRepository.flush();
-            return String.format("%s, %s",prod.getName(), prod.getDescription());
+            return String.format("%s, %s", prod.getName(), prod.getDescription());
         } catch (ProductManagerException ex) {
             throw ex;
         } catch (Exception ex) {

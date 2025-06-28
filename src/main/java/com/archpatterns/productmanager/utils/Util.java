@@ -4,6 +4,7 @@ import com.archpatterns.productmanager.dto.*;
 import com.archpatterns.productmanager.exceptions.ProductManagerException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
+
 import static java.util.Objects.isNull;
 
 @Slf4j
