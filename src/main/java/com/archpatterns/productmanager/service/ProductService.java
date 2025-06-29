@@ -1,6 +1,8 @@
 package com.archpatterns.productmanager.service;
 
+import com.archpatterns.productmanager.dto.DataQueue;
 import com.archpatterns.productmanager.dto.ErrorDto;
+import com.archpatterns.productmanager.dto.Listdata;
 import com.archpatterns.productmanager.dto.ProductRequest;
 import com.archpatterns.productmanager.exceptions.ProductManagerException;
 import com.archpatterns.productmanager.model.Product;
@@ -160,5 +162,33 @@ public class ProductService {
 
     public Product comprarProd(Integer cant, Long id) {
         return actualizarStock(id, -cant);
+    }
+
+    public Boolean siHayStockComprar(Listdata list) {
+        var listProd = productRepository.findAllById(list.getListData().stream().map(DataQueue::getProdId).toList());
+        var hayStock = listProd.stream().allMatch(p -> hayStockProd(p,list));
+        if (hayStock) {
+            listProd.forEach(p -> {
+                var data = findData(p,list);
+                comprarProd(data.getQuantity(), data.getProdId());
+                data.setSellerId(p.getUser().getId());
+            });
+            return true;
+        }
+        return false;
+    }
+
+    private static DataQueue findData(Product prod, Listdata list) {
+        return list.getListData().stream().filter(d -> d.getProdId().equals(prod.getId())).findFirst().orElse(null);
+    }
+
+    private static Boolean hayStockProd(Product prod, Listdata list) {
+        var data = findData(prod, list);
+        if (nonNull(data)) {
+            if ((prod.getStock() - data.getQuantity()) >= 0) {
+                return true;
+            }
+        }
+        return false;
     }
 }

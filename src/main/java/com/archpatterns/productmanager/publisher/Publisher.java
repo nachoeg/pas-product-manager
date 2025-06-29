@@ -1,6 +1,6 @@
 package com.archpatterns.productmanager.publisher;
 
-import com.archpatterns.productmanager.dto.DataQueue;
+import com.archpatterns.productmanager.dto.Listdata;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.amqp.core.Queue;
 import org.springframework.amqp.rabbit.annotation.EnableRabbit;
@@ -25,12 +25,12 @@ public class Publisher {
     @Qualifier("reject-checkout")
     private Queue queueRejectCheckout;
 
-    public void sendRejectCheckout(DataQueue data) {
+    public void sendRejectCheckout(Listdata data) {
         log.info("Enviando un mensaje a la cola Reject Checkout: {}", data);
         rabbitTemplate.convertAndSend(queueRejectCheckout.getName(), data);
     }
 
-    public void sendCheckMoney(DataQueue data) {
+    public void sendCheckMoney(Listdata data) {
         log.info("Enviando un mensaje a la cola Check Money: {}", data);
         rabbitTemplate.convertAndSend(queueCheckMoney.getName(), data);
     }
