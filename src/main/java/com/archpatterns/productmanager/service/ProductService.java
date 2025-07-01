@@ -172,6 +172,7 @@ public class ProductService {
                 var data = findData(p,list);
                 comprarProd(data.getQuantity(), data.getProdId());
                 data.setSellerId(p.getUser().getId());
+                data.setPriceTotal(p.getUnitaryPrice() * data.getQuantity());
             });
             return true;
         }
