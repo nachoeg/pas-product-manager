@@ -20,7 +20,7 @@ FROM eclipse-temurin:17-jdk-alpine
 WORKDIR /app
 
 # Copiar el JAR desde la etapa de build
-COPY --from=builder /app/target/product-manager*.jar app.jar
+COPY --from=builder /app/target/product-manager-1.0.0.jar app.jar
 
 # Exponer puerto
 EXPOSE 8082
